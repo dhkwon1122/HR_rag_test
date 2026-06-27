@@ -10,6 +10,7 @@ HR 문서 기반 질의응답 시스템. Ollama + ChromaDB로 완전 로컬 동�
 | 임베딩 | bge-m3 (Ollama) |
 | 벡터 DB | ChromaDB |
 | 프레임워크 | LangChain |
+| Web API | FastAPI + Uvicorn |
 
 ## 설치 및 실행
 
@@ -46,11 +47,30 @@ python ingest.py /path/to/hr_documents
 python ingest.py ./data --reset
 ```
 
-### 5. 대화형 질의
+### 5-A. CLI 대화
 
 ```bash
 python chat.py
 ```
+
+### 5-B. 웹 인터페이스 (FastAPI)
+
+```bash
+uvicorn api:app --host 0.0.0.0 --port 8000
+```
+
+브라우저에서 `http://localhost:8000` 접속.
+사내 다른 PC에서 접근 시: `http://<데스크톱IP>:8000`
+
+**API 엔드포인트**
+
+| 엔드포인트 | 설명 |
+|-----------|------|
+| `GET /` | 웹 채팅 UI |
+| `GET /health` | 서버/인덱싱 상태 확인 |
+| `POST /query` | 질문 → 답변 (JSON) |
+| `POST /query/stream` | 질문 → 스트리밍 답변 (SSE) |
+| `POST /ingest` | 파일 업로드 및 인덱싱 |
 
 ## 지원 파일 형식
 
